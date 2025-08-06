@@ -2,16 +2,16 @@
 
 ## Project Overview
 
-This project analyzes the correlation between large cryptocurrency transactions ("whale activity") and the price movement of Ethereum (ETH). It fetches historical price data from the CoinGecko API and whale transaction data from the Dune Analytics API. The processed data is then visualized in a single plot to identify any potential relationships.
-
-The project is built as a robust and efficient data pipeline that includes data caching to avoid redundant API calls and respect API rate limits.
+This project analyzes the correlation between large cryptocurrency transactions ("whale activity") and the price movement of Ethereum (ETH). It fetches historical price data from the CoinGecko API and whale transaction data from the Dune Analytics API. The processed data is then visualized in multiple plots to identify potential relationships, including leading indicators.
 
 ## Features
 
--   **Data Fetching:** Retrieves historical ETH price data and a list of whale transactions.
--   **Data Caching:** Caches API responses to local CSV files. The script is smart enough to fetch fresh data only when necessary, saving time and API calls.
+-   **Data Fetching:** Retrieves historical ETH price and a list of whale transactions.
+-   **Data Caching:** Caches API responses to local CSV files. The script fetches fresh data only when necessary, saving time and API calls.
 -   **Data Wrangling:** Cleans and analyzes the fetched data using the `pandas` library, handling timestamps, and preparing the data for analysis.
--   **Data Visualization:** Generates a dual-axis plot showing both the ETH price and the daily count of whale transactions, saved as a PNG file.
+-   **Advanced Visualization:** Generates three different plots to visualize the data: a dual-axis time series plot, a correlation scatter plot, and a lagged correlation bar chart to explore predictive relationships.
+
+***
 
 ## Prerequisites
 
@@ -19,6 +19,8 @@ To run this project, you will need:
 
 -   [Python 3.8+](https://www.python.org/downloads/) installed.
 -   A command-line interface (e.g., PowerShell, Git Bash, or Terminal).
+
+***
 
 ## Installation
 
@@ -53,6 +55,8 @@ To run this project, you will need:
     pip install -r requirements.txt
     ```
 
+***
+
 ## API Key Setup
 
 This project requires API keys for CoinGecko and Dune Analytics.
@@ -73,14 +77,17 @@ This project requires API keys for CoinGecko and Dune Analytics.
     DUNE_API_KEY="<your_dune_analytics_api_key>"
     ```
 
+***
+
 ## Dune Query Setup
 
 The project uses a hardcoded Dune query. You need to create this query in your Dune account and use its ID in the script.
 
 1.  **Create a new query on Dune:**
-    Copy and paste the following SQL query into a new query editor on the Dune website:
+    Copy and paste the following SQL query into a new query editor on the Dune website. This version uses `DISTINCT` to ensure each transaction is counted only once.
     ```sql
-    SELECT
+    SELECT DISTINCT
+      tx_hash,
       block_time AS time,
       amount_usd AS usd_value
     FROM tokens_ethereum.transfers
@@ -101,7 +108,9 @@ The project uses a hardcoded Dune query. You need to create this query in your D
     DUNE_QUERY_ID = 5588521 # <--- Replace with your Query ID!
     ```
 
-### Data Caching Strategy
+***
+
+## Data Caching Strategy
 
 To ensure efficient performance and to avoid hitting API rate limits, the script uses a caching mechanism for both the CoinGecko and Dune data.
 
@@ -118,6 +127,8 @@ To ensure efficient performance and to avoid hitting API rate limits, the script
 - If the file does not exist, or if the latest data is not from today, it runs the full Dune API query to fetch fresh data.
 
 This approach ensures that your data is always up-to-date at the start of each day, while minimizing unnecessary API requests.
+
+***
 
 ## Usage
 
